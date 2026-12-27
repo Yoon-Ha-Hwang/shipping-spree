@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Spree</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script src="script.js"></script>
+
+    <button onclick="play()">Play</button>
+    <div class="" id="help">
+        <div class="font" id="help"></div>
+    </div>
+
+    <!-- Help section -->
+    <class="font" id="help"></class>
+    <script>
+        const help = document.querySelector("#help");
+        help.hidden = false;
+        document.querySelector("#help").onclick = () => help.hidden = true;
+        let step = 0;
+        help.innerHTML = intro[0];
+
+        function back() {
+            if(step != 0) {
+                step--;
+            }
+            help.innerHTML = help[step];
+        }
+        
+        function next() {
+            if(step == help.length - 1) {
+            } else {
+                step++;
+                help.innerHTML = help[step];
+            }
+        }
+    </script>
+</body>
+</html>
