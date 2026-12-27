@@ -6,3 +6,37 @@ body {
 .font {
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
+
+#helpsection {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 40vw;
+    min-width: 40vw;
+    bottom: 50px;
+    left: 30vw;
+    right: 30vw; 
+    /* 
+        I presume 40vw is far from being too small 
+        Unless maybe you run it on mobile but it's not really optimised for mobile anyway
+    */
+}
+
+#separator {
+    width: 100px;
+}
+
+.backnforth {
+    flex-direction: column;
+    text-align: center;
+    font-size: 10px;
+    max-width: 40px;
+    min-width: 40px;
+    max-height: 40px;
+    min-height: 40px;
+    border-radius: 20px;
+    border-width: 5px;
+    border-color: #BBBBBB;
+    background-color: #0080EE;
+}
