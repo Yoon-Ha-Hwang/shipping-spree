@@ -11,6 +11,7 @@
     <script src="script.js"></script>
 
     <button id="play" onclick="play()">Play</button>
+
     <div class="font" id="helpsection">
         <div id="help"></div>
         <br><br>
@@ -20,11 +21,7 @@
     </div>
 
     <!-- Help section -->
-    <class="font" id="help"></class>
     <script>
-        const help = document.querySelector("#help");
-        help.hidden = false;
-        document.querySelector("#help").onclick = () => help.hidden = true;
         let step = 0;
         help.innerHTML = intro[0];
 
@@ -41,6 +38,10 @@
                 step++;
                 help.innerHTML = help[step];
             }
+        }
+
+        function play() {
+            /* Proceed to game page (to be implemented) */
         }
     </script>
 </body>
