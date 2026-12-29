@@ -10,14 +10,15 @@
 <body>
     <script src="script.js"></script>
 
-    <button id="play" onclick="play()">Play</button>
+    <!-- Remember to add game logo, when it is prepared -->
+    <button class="font" id="play" onclick="play()">Play</button>
 
     <div class="font" id="helpsection">
         <div id="help"></div>
-        <br><br>
-        <button class="backnforth" id="forward" onclick="next()">》</button>
-        <div id="separator"></div> <!-- This is just to put a gap between the two buttons -->
-        <button class="backnforth" id="backward" onclick="back()">《</button>
+        <div id="buttoncontainer">
+            <button class="backnforth" id="backward" onclick="back()">《</button>
+            <button class="backnforth" id="forward" onclick="next()">》</button>
+        </div> 
     </div>
 
     <!-- Help section -->
@@ -29,14 +30,14 @@
             if(step != 0) {
                 step--;
             }
-            help.innerHTML = help[step];
+            help.innerHTML = intro[step];
         }
         
         function next() {
-            if(step == help.length - 1) {
+            if(step == intro.length - 1) {
             } else {
                 step++;
-                help.innerHTML = help[step];
+                help.innerHTML = intro[step];
             }
         }
 
