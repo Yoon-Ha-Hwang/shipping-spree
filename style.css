@@ -7,6 +7,7 @@ body {
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+/* Styling for index.html */
 #play {
     background-color: #F0D080;
     position: absolute;
@@ -77,3 +78,5 @@ body {
     display: flex;
     justify-content: space-evenly;
 }
+
+/* End of styling for index.html */
