@@ -14,6 +14,8 @@ const intro = [
 
 let week = 0;
 let balance = 0;
+let hoursPerWeek = 10; /* Difficulty setting will change this value */
+let hours = hoursPerWeek;
 
 const monthList = [
     "Jan",
@@ -28,6 +30,26 @@ const monthList = [
     "Oct",
     "Nov",
     "Dec"
+]
+
+const programNames = [
+    "Shippy",
+    "Ship Land",
+    "World of Ships",
+    "Captain Ships",
+    "Flag Ship",
+    "FriendShip",
+    "Lord of Ships",
+    "HMS Ship",
+    "Let's Ship",
+    "War of Ships",
+    "Shipping Battle",
+    "Ship Battle",
+    "Ship Chips",
+    "OwnerShip",
+    "SSHip",
+    "ShipYard",
+    "Cruise Ship"
 ]
 
 class program {
@@ -52,7 +74,6 @@ let programGrid = [ /* 6 because the grid is 3 by 2, numbered 0 to 5 */
     new program("", 0, 0, 0, 0, 0, 0, 0),
 ]
 
-
 function dateFormat(week) {
     let month = week % 4;
     let remainingWeeks = week - month * 4 + 1; 
@@ -61,21 +82,76 @@ function dateFormat(week) {
     return result;
 }
 
+function addHour(x) {
+    if(hours != 0) {
+        program[x][7]++;
+        hours--;
+    } /* AI mechanics will be added here as an else */
+}
+
+function resetProgram(x) {
+    program[x][0] = "";
+    for(let i = 1; i <= 7; i++) {
+        program[x][i] = 0;
+    }
+}
+
+function newProgram(x) { /* Precondition: x is empty, no other project is taking its spot */
+    let usedName = true;
+    while(usedName) { /* Determine name of program */
+        let randomName = (int)(programNames.length * Math.random());
+        let usedName = false;
+        for(let i = 0; i < 6; i++) { /* Ensure name doesn't overlap */
+            if(randomName.equals(program[i][0])) {
+                usedName = true;
+            }
+        }
+    }
+    
+    /* When it comes out of the while loop, it would have chosen a valid name */
+    program[x][0] = randomName;
+
+    program[x][1] = (int)(Math.random() * 9) + 4 /* 4 to 12 weeks */
+
+    /* Determine payout rate (units of $0.10) */
+    let value1 = (int)(Math.random() * 41) + 25;
+    let value2 = (int)(Math.random() * 41) + 45;
+
+    if(value1 > value2) {
+        program[x][3] = value2;
+        program[x][4] = value1;
+    } else {
+        program[x][3] = value1;
+        program[x][4] = value2;
+    }
+
+    program[x][2] = (int)(Math.random() * (program[x][4] - program[x][3])) + program[x][3];
+
+    program[x][2] *= 0.10;
+    program[x][3] *= 0.10;
+    program[x][4] *= 0.10;
+    /* Min. = $2.50 Max. = $8.50 */
+}
+
 function nextWeek() {
-    week++;
     for(let i = 0; i < 6; i++) { /* Assess each program for changes */
+        /* Hours -> Credit */
         if(program[i][7] != 0) {
             let amount = 0;
-            /* Payout calculation mechanic */
-            
+            /* Payout calculation mechanic here */
+            /* Deflation/Rejection mechanic here */
+            program[i][5] += amount;
+            program[i][7] = 0;
         }
 
+        /* Credit -> Grant Money */
         let count = 0;
         while(program[i][5] >= program[i][6]) { /* Compares credits and cashout values */
             program[i][5] -= program[i][6];
             balance += program[i][6];
             count++;
         } 
+
         if(count != 0) {
             message("Received " + program[i][6] * count + " payout from " + program[i][0]);
         }
@@ -87,8 +163,13 @@ function nextWeek() {
         }
     }
 
-    if(week % 4 == 0) { /* This activates when week is a multiple of 4 (i.e. new month) */
+    /* New program open chance each week */
+
+    if(week % 4 == 0) { /* This activates when week is a multiple of 4 (i.e. new month, so it will be charged on W1s) */
         balance -= 100;
     } 
+
     updateBalance();
+    hours = hoursPerWeek;
+    week++;
 }
